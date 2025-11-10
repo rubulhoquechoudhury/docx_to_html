@@ -1,0 +1,13 @@
+# Ignore everything under docx-pages directory
+/docx-pages/**
+!/docx-pages/put_your_docx_files_here
+
+# Ignore everything under html-pages directory
+/html-pages/**
+!/html-pages/index.html
+!/html-pages/pages.json
+
+# But do not ignore the images folder there
+!/html-pages/images/
+
+/html-pages/images/**

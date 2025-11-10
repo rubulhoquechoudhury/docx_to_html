@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Generated HTML pages</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:2rem;color:#111}
+    h1{margin-bottom:0.25rem}
+    .meta{color:#666;font-size:0.9rem;margin-bottom:1.25rem}
+    ul{padding-left:1rem}
+    li{margin:0.5rem 0}
+    a{color:#0366d6;text-decoration:none}
+    a:hover{text-decoration:underline}
+    .empty{color:#888}
+    /* simple navbar styles inserted by script */
+    .site-nav{background:#f8f9fb;border-bottom:1px solid #e5e7eb;padding:.5rem 1rem;margin:0 -2rem 1.25rem;position:sticky;top:0;z-index:1000}
+    .site-nav .nav-inner{max-width:60rem;margin:0 auto;display:flex;align-items:center;gap:1rem}
+    .site-nav a.logo{font-weight:700;color:#111;text-decoration:none}
+    .site-nav .nav-right{margin-left:auto}
+    .site-nav .nav-button{background:#0366d6;color:#fff;padding:0.35rem 0.6rem;border-radius:6px;text-decoration:none;font-size:0.95rem}
+  </style>
+</head>
+<body>
+  
+  <h1>HTML pages generated from DOCX</h1>
+  <div class="meta">This page lists HTML files produced by the converter. It reads <code>pages.json</code> in this folder.</div>
+
+  <div id="content">
+    <p class="empty">Loading pages…</p>
+  </div>
+
+  <script>
+    async function loadPages(){
+      const container = document.getElementById('content')
+      try{
+        const res = await fetch('pages.json', {cache: 'no-store'})
+        if(!res.ok) throw new Error('pages.json not available')
+        const pages = await res.json()
+        if(!Array.isArray(pages) || pages.length===0){
+          container.innerHTML = '<p class="empty">No pages found. Run the converter to generate HTML files.</p>'
+          return
+        }
+        const ul = document.createElement('ul')
+        pages.forEach(p => {
+          const li = document.createElement('li')
+          const a = document.createElement('a')
+          a.href = p.filename
+          a.textContent = p.title || p.filename
+          a.target = '_self'
+          li.appendChild(a)
+          if(p.modified){
+            const d = new Date(p.modified*1000)
+            const span = document.createElement('span')
+            span.style.color='#666'
+            span.style.marginLeft='0.5rem'
+            span.textContent = '(' + d.toLocaleString() + ')'
+            li.appendChild(span)
+          }
+          ul.appendChild(li)
+        })
+        container.innerHTML = ''
+        container.appendChild(ul)
+      }catch(err){
+        container.innerHTML = '<p class="empty">Could not load <code>pages.json</code>. If you opened this file directly (file://), use a static server or run the converter to create the JSON file.</p>'
+        console.warn(err)
+      }
+    }
+    loadPages()
+  </script>
+</body>
+</html>
